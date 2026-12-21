@@ -31,6 +31,10 @@ public class OrderItem implements Serializable {
 		this.quantity = quantity;
 		this.price = price;
 	}
+	
+	public Double getSubTotal() {
+		return quantity * price;
+	}
 
 	public Integer getQuantity() {
 		return quantity;
