@@ -4,10 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 import com.projeto_spring.InicioSpring.entities.User;
 import com.projeto_spring.InicioSpring.repositories.UserRepository;
+import com.projeto_spring.InicioSpring.services.exceptions.DatabaseException;
 import com.projeto_spring.InicioSpring.services.exceptions.ResourceNotFoundException;
 
 @Service
@@ -36,7 +39,13 @@ public class UserService {
 	}
 	
 	public void delete(Long id) {
-		repository.deleteById(id);
+		try {
+			repository.deleteById(id);			
+		} catch (EmptyResultDataAccessException e) {
+			throw new ResourceNotFoundException(id);
+		} catch (DataIntegrityViolationException e) {
+			throw new DatabaseException(e.getMessage());
+		}
 	}
 	
 	private void updateData(User entity, User obj) {
